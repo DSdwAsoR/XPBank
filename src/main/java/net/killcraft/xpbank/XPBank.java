@@ -61,7 +61,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
             gui.setItem(i, placeholder);
         }
 
-        // Anleitung
         gui.setItem(2, createItem(
                 Material.EMERALD,
                 "§a§lEinzahlen",
@@ -95,7 +94,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
 
         event.setCancelled(true);
 
-        // Nur Klicks im oberen Bank-Inventar bearbeiten
         if (event.getClickedInventory() == null
                 || event.getClickedInventory() != event.getView().getTopInventory()) {
             return;
@@ -203,5 +201,4 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         return item;
     }
 }
-#Wer das liest stinkt
     
