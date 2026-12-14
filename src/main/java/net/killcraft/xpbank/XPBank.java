@@ -76,8 +76,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§eKlicke hier zum Einzahlen!"
         ));
 
-        // Slot 15: Guthaben
-        gui.setItem(15, createItem(
+        // Slot 14: Guthaben
+        gui.setItem(14, createItem(
                 Material.BOOK,
                 "§6§lDein Guthaben",
                 "§e" + savedLevels + " Level",
@@ -85,8 +85,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§7Dein aktuelles Bankguthaben."
         ));
 
-        // Slot 17: Auszahlen
-        gui.setItem(17, createItem(
+        // Slot 16: Auszahlen
+        gui.setItem(16, createItem(
                 Material.EXPERIENCE_BOTTLE,
                 "§e§lAuszahlen",
                 "§7Links: §f1 Level",
@@ -116,6 +116,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
 
         event.setCancelled(true);
 
+        // Nur Klicks im oberen Inventar bearbeiten
         if (event.getClickedInventory() == null
                 || event.getClickedInventory() != event.getView().getTopInventory()) {
             return;
@@ -200,7 +201,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         }
 
         // Auszahlen
-        else if (event.getSlot() == 17) {
+        else if (event.getSlot() == 16) {
             int amountToGet = 0;
 
             if (click == ClickType.LEFT) {
