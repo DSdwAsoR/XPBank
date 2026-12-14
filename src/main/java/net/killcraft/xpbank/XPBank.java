@@ -33,7 +33,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         }
 
         Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("&cYo Killa das beste plugin des servers wurde geladen!");
+
+        getLogger().info("§cYo Killa das beste Plugin des Servers wurde geladen!");
     }
 
     @Override
@@ -54,33 +55,56 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         String uuid = player.getUniqueId().toString();
         int savedLevels = getConfig().getInt("bank." + uuid, 0);
 
+        // Alle Slots mit grauen Glasscheiben füllen
         ItemStack placeholder = createItem(
-                Material.GRAY_STAINED_GLASS_PANE, " ");
+                Material.GRAY_STAINED_GLASS_PANE,
+                " "
+        );
 
         for (int i = 0; i < 9; i++) {
             gui.setItem(i, placeholder);
         }
 
+        // Slot 2: Einzahlen
         gui.setItem(2, createItem(
                 Material.EMERALD,
                 "§a§lEinzahlen",
                 "§7Links: §f1 Level",
                 "§7Rechts: §f10 Level",
-                "§7Shift+Links: §fAlle Level"
+                "§7Shift+Links: §fAlle Level",
+                "",
+                "§eKlicke hier zum Einzahlen!"
         ));
 
+        // Slot 4: Guthaben
         gui.setItem(4, createItem(
                 Material.BOOK,
                 "§6§lDein Guthaben",
-                "§e" + savedLevels + " Level"
+                "§e" + savedLevels + " Level",
+                "",
+                "§7Das ist dein aktuelles",
+                "§7XP-Bank-Guthaben."
         ));
 
+        // Slot 5: Tutorial
+        gui.setItem(5, createItem(
+                Material.PLAYER_HEAD,
+                "§e§l? Tutorial",
+                "§7Hier findest du eine",
+                "§7Erklärung zur XP-Bank.",
+                "",
+                "§eKlicke hier für Hilfe!"
+        ));
+
+        // Slot 6: Auszahlen
         gui.setItem(6, createItem(
                 Material.EXPERIENCE_BOTTLE,
                 "§e§lAuszahlen",
                 "§7Links: §f1 Level",
                 "§7Rechts: §f10 Level",
-                "§7Shift+Links: §fAlle Level"
+                "§7Shift+Links: §fAlle Level",
+                "",
+                "§eKlicke hier zum Auszahlen!"
         ));
 
         player.openInventory(gui);
@@ -94,6 +118,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
 
         event.setCancelled(true);
 
+        // Nur Klicks im oberen Inventar bearbeiten
         if (event.getClickedInventory() == null
                 || event.getClickedInventory() != event.getView().getTopInventory()) {
             return;
@@ -110,10 +135,38 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         }
 
         Player player = (Player) event.getWhoClicked();
+
         String uuid = player.getUniqueId().toString();
         int currentBank = getConfig().getInt("bank." + uuid, 0);
         ClickType click = event.getClick();
 
+        // Tutorial
+        if (event.getSlot() == 5) {
+            player.sendMessage("§8§m--------------------------------");
+            player.sendMessage("§6§l          XP-BANK TUTORIAL");
+            player.sendMessage("");
+            player.sendMessage("§a§lEINZAHLEN");
+            player.sendMessage("§7Links-Klick: §f1 Level einzahlen");
+            player.sendMessage("§7Rechts-Klick: §f10 Level einzahlen");
+            player.sendMessage("§7Shift+Links: §fAlle Level einzahlen");
+            player.sendMessage("");
+            player.sendMessage("§e§lAUSZAHLEN");
+            player.sendMessage("§7Links-Klick: §f1 Level auszahlen");
+            player.sendMessage("§7Rechts-Klick: §f10 Level auszahlen");
+            player.sendMessage("§7Shift+Links: §fAlle Level auszahlen");
+            player.sendMessage("");
+            player.sendMessage("§6§lGUTHABEN");
+            player.sendMessage("§7Dein Buch in der Mitte zeigt");
+            player.sendMessage("§7dein aktuelles Bankguthaben.");
+            player.sendMessage("");
+            player.sendMessage("§b§lWICHTIG");
+            player.sendMessage("§7Deine eingezahlten Level bleiben");
+            player.sendMessage("§7auch nach einem Relog gespeichert.");
+            player.sendMessage("§8§m--------------------------------");
+            return;
+        }
+
+        // Einzahlen
         if (event.getSlot() == 2) {
             int amountToSave = 0;
 
@@ -143,10 +196,14 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 );
 
                 openBankGUI(player);
+
             } else {
                 player.sendMessage("§cDu hast nicht genug Level!");
             }
-        } else if (event.getSlot() == 6) {
+        }
+
+        // Auszahlen
+        else if (event.getSlot() == 6) {
             int amountToGet = 0;
 
             if (click == ClickType.LEFT) {
@@ -175,6 +232,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 );
 
                 openBankGUI(player);
+
             } else {
                 player.sendMessage("§cDeine Bank hat nicht genug Level!");
             }
@@ -201,4 +259,3 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         return item;
     }
 }
-    
