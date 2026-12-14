@@ -1,13 +1,19 @@
+
 name: XPBank
-version: 1.8
-minecraft_version: 26.2
+version: 1.9
 main: net.killcraft.xpbank.XPBank
-api-version: 1.21
+api-version: '1.21'
 author: lapure
 
 commands:
   xpbank:
-    description: Öffnet die XP-Bank GUI. Zum speichern von ganzen leveln um sie nach einem tod nicht zu verlieren.
+    description: Öffnet die XP-Bank GUI.
+    usage: /xpbank
     permission: xpbank.use
-    permission-message: §cDazu hast du keine Rechte! (Benötigt xpbank.use oder OP)
+    permission-message: "§cDazu hast du keine Rechte!"
     
+permissions:
+  xpbank.use:
+    description: Erlaubt die Nutzung der XP-Bank.
+    default: true
+
