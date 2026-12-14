@@ -1,4 +1,5 @@
 
+
 package net.killcraft.xpbank;
 
 import org.bukkit.Bukkit;
@@ -65,8 +66,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
             gui.setItem(i, placeholder);
         }
 
-        // Slot 12: Einzahlen
-        gui.setItem(12, createItem(
+        // Slot 11: Einzahlen
+        gui.setItem(11, createItem(
                 Material.EMERALD,
                 "§a§lEinzahlen",
                 "§7Links: §f1 Level",
@@ -76,8 +77,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§eKlicke hier zum Einzahlen!"
         ));
 
-        // Slot 14: Guthaben
-        gui.setItem(14, createItem(
+        // Slot 13: Guthaben
+        gui.setItem(13, createItem(
                 Material.BOOK,
                 "§6§lDein Guthaben",
                 "§e" + savedLevels + " Level",
@@ -85,8 +86,8 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§7Dein aktuelles Bankguthaben."
         ));
 
-        // Slot 16: Auszahlen
-        gui.setItem(16, createItem(
+        // Slot 15: Auszahlen
+        gui.setItem(15, createItem(
                 Material.EXPERIENCE_BOTTLE,
                 "§e§lAuszahlen",
                 "§7Links: §f1 Level",
@@ -165,7 +166,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         }
 
         // Einzahlen
-        if (event.getSlot() == 12) {
+        if (event.getSlot() == 11) {
             int amountToSave = 0;
 
             if (click == ClickType.LEFT) {
@@ -201,7 +202,7 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         }
 
         // Auszahlen
-        else if (event.getSlot() == 16) {
+        else if (event.getSlot() == 15) {
             int amountToGet = 0;
 
             if (click == ClickType.LEFT) {
