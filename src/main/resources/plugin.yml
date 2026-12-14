@@ -1,12 +1,13 @@
 name: XPBank
-version: 1.5.5
+version: 1.7.1
 main: net.killcraft.xpbank.XPBank
 api-version: 1.21
-author: lapure aka dwAsoR
+author: lapure
 
-commands:
+commands: /xpbank
   xpbank:
-    description: Öffnet die XP-Bank GUI.
+    description: Öffnet die XP-Bank GUI. Zum speichern von ganzen leveln um sie nach einem tod nicht zu verlieren.
     permission: xpbank.use
     permission-message: §cDazu hast du keine Rechte! (Benötigt xpbank.use oder OP)
+    version: 26.2
     
