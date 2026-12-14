@@ -56,7 +56,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         String uuid = player.getUniqueId().toString();
         int savedLevels = getConfig().getInt("bank." + uuid, 0);
 
-        // Alle Slots mit grauen Glasscheiben füllen
         ItemStack placeholder = createItem(
                 Material.GRAY_STAINED_GLASS_PANE,
                 " "
@@ -66,7 +65,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
             gui.setItem(i, placeholder);
         }
 
-        // Slot 11: Einzahlen
         gui.setItem(11, createItem(
                 Material.EMERALD,
                 "§a§lEinzahlen",
@@ -77,7 +75,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§eKlicke hier zum Einzahlen!"
         ));
 
-        // Slot 13: Guthaben
         gui.setItem(13, createItem(
                 Material.BOOK,
                 "§6§lDein Guthaben",
@@ -86,7 +83,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§7Dein aktuelles Bankguthaben."
         ));
 
-        // Slot 15: Auszahlen
         gui.setItem(15, createItem(
                 Material.EXPERIENCE_BOTTLE,
                 "§e§lAuszahlen",
@@ -97,7 +93,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
                 "§eKlicke hier zum Auszahlen!"
         ));
 
-        // Slot 26: Tutorial
         gui.setItem(26, createItem(
                 Material.PLAYER_HEAD,
                 "§e§l? Tutorial",
@@ -117,7 +112,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
 
         event.setCancelled(true);
 
-        // Nur Klicks im oberen Inventar bearbeiten
         if (event.getClickedInventory() == null
                 || event.getClickedInventory() != event.getView().getTopInventory()) {
             return;
@@ -139,7 +133,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
         int currentBank = getConfig().getInt("bank." + uuid, 0);
         ClickType click = event.getClick();
 
-        // Tutorial
         if (event.getSlot() == 26) {
             player.sendMessage("§8§m--------------------------------");
             player.sendMessage("§6§l          XP-BANK TUTORIAL");
@@ -165,7 +158,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
             return;
         }
 
-        // Einzahlen
         if (event.getSlot() == 11) {
             int amountToSave = 0;
 
@@ -201,7 +193,6 @@ public class XPBank extends JavaPlugin implements CommandExecutor, Listener {
             }
         }
 
-        // Auszahlen
         else if (event.getSlot() == 15) {
             int amountToGet = 0;
 
