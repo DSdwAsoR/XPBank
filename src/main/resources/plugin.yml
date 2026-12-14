@@ -1,6 +1,6 @@
 
 name: XPBank
-version: 1.9
+version: 1.9.1
 main: net.killcraft.xpbank.XPBank
 api-version: '1.21'
 author: lapure
